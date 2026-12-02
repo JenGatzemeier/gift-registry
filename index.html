@@ -93,32 +93,29 @@ const CLAIM_GIFTS_URL =
 
 async function loadGifts(){
 
- try {
-  
+  try {
+
     const response =
-      await fetch(GET_GIFTS_URL,
-                  {
-                 method: "POST",
-                  headers: {
-                  "Content-Type": "application/json"
-                 },
-     body:"{}"
-    }
-   );
+      await fetch(
+        GET_GIFTS_URL,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: "{}"
+        }
+      );
 
     const text =
       await response.text();
-  console.log("RAW RESPONSE:");
-  console.log(text);
-  return;
-   
- /console.log(data);/
-   
-   /console.log(
-    JSON.stringify(data, null, 2)
-    )/
 
- }
+    console.log("RAW RESPONSE:");
+    console.log(text);
+
+    return;
+
+  }
   catch(error){
 
     console.error(error);
