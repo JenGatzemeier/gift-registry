@@ -170,12 +170,40 @@ function renderGifts(gifts){
     /* Price */
 
     html += `
-      <p>
-        <strong>Price:</strong>
-        ${gift.price || ""}
-      </p>
+<p>
+  <strong>Price:</strong>
+  ${
+    gift.price
+      ? new Intl.NumberFormat(
+          'en-GB',
+          {
+            style: 'currency',
+            currency: 'GBP'
+          }
+        ).format(gift.price)
+      : ''
+  }
+</p>
     `;
 
+   /* Purchase link */
+
+if(gift.purchase){
+
+  html += `
+    <p>
+      <a
+        href="${gift.purchase}"
+        target="_blank">
+
+        Buy Gift
+
+      </a>
+    </p>
+  `;
+
+}
+   
     /* Status */
 
     html += `
