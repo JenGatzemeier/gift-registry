@@ -91,32 +91,29 @@ const CLAIM_GIFTS_URL =
  LOAD GIFTS FROM MICROSOFT LIST
 **************************************************/
 
-async function loadGifts(){
+ async function loadGifts() {
 
   try {
 
-    const response =
-      await fetch(
-        GET_GIFTS_URL,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: "{}"
-        }
-      );
+    const response = await fetch(
+      GET_GIFTS_URL,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: "{}"
+      }
+    );
 
-    const text =
-      await response.text();
+    const text = await response.text();
 
     console.log("RAW RESPONSE:");
     console.log(text);
 
     return;
 
-  }
-  catch(error){
+  } catch (error) {
 
     console.error(error);
 
