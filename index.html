@@ -140,14 +140,10 @@ function renderGifts(gifts){
       gift.status === "Bought";
 
     html += `
-
       <div class="gift-card">
-
-        <h3>${gift.title}</h3>
-
-        <p>${gift.description}</p>
-
     `;
+
+    /* Image */
 
     if(gift.image){
 
@@ -159,45 +155,45 @@ function renderGifts(gifts){
 
     }
 
-    if(gift.purchase){
-
-      html += `
-        <p>
-          <a
-            href="${gift.purchase}"
-            target="_blank">
-
-            View Gift
-
-          </a>
-        </p>
-      `;
-
-    }
+    /* Title */
 
     html += `
-
-      <p class="${
-        isBought
-          ? 'bought'
-          : 'available'
-      }">
-
-        Status:
-        ${gift.status}
-
-      </p>
-
+      <h3>${gift.title}</h3>
     `;
+
+    /* Description */
+
+    html += `
+      <p>${gift.description || ""}</p>
+    `;
+
+    /* Price */
+
+    html += `
+      <p>
+        <strong>Price:</strong>
+        ${gift.price || ""}
+      </p>
+    `;
+
+    /* Status */
+
+    html += `
+      <p class="${isBought ? 'bought' : 'available'}">
+        <strong>Status:</strong>
+        ${gift.status}
+      </p>
+    `;
+
+    /* Name field and button only when available */
 
     if(!isBought){
 
       html += `
-
         <input
           type="text"
           id="buyer-${gift.id}"
-          placeholder="Enter your name">
+          placeholder="Your name">
 
         <button
           onclick="claimGift(${gift.id})">
@@ -205,12 +201,13 @@ function renderGifts(gifts){
           I've Bought This Gift
 
         </button>
-
       `;
 
     }
 
-    html += `</div>`;
+    html += `
+      </div>
+    `;
 
   });
 
@@ -219,6 +216,7 @@ function renderGifts(gifts){
   ).innerHTML = html;
 
 }
+
  
 /*************************************************
  CLAIM A GIFT
