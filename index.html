@@ -100,7 +100,9 @@ async function loadGifts(){
 
     const data =
       await response.json();
-
+   
+   console.log(data);
+   
     renderGifts(data.gifts);
 
   }
