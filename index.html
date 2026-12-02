@@ -111,6 +111,11 @@ const CLAIM_GIFTS_URL =
     console.log("RAW RESPONSE:");
     console.log(text);
 
+   document.getElementById(
+  "gift-registry"
+).innerHTML =
+  "<pre>" + text + "</pre>";
+   
     return;
 
   } catch (error) {
@@ -132,83 +137,15 @@ const CLAIM_GIFTS_URL =
 
 function renderGifts(gifts){
 
-  let html = "";
-
-  gifts.forEach(gift => {
-
-    const isBought =
-      gift.status === "Bought";
-
-    html += `
-
-      <div class="gift-card">
-
-        <img
-          src="${gift.image}"
-          alt="${gift.title}">
-
-        <h3>${gift.title}</h3>
-
-        <p>${gift.description}</p>
-
-        <p>
-
-          <a
-            href="${gift.purchase}"
-            target="_blank">
-
-            View Gift
-
-          </a>
-
-        </p>
-
-        <p class="${
-          isBought
-          ? 'bought'
-          : 'available'
-        }">
-
-          Status:
-          ${gift.status}
-
-        </p>
-
-    `;
-
-    /* Only show claim controls when available */
-
-    if(!isBought){
-
-      html += `
-
-        <input
-          type="text"
-          id="buyer-${gift.id}"
-          placeholder="Enter your name">
-
-        <button
-          onclick="claimGift(${gift.id})">
-
-          I've Bought This Gift
-
-        </button>
-
-      `;
-
-    }
-
-    html += `</div>`;
-
-  });
-
   document.getElementById(
     "gift-registry"
-  ).innerHTML = html;
+  ).innerHTML =
+    "<pre>" +
+    JSON.stringify(gifts, null, 2) +
+    "</pre>";
 
 }
-
-
+ 
 /*************************************************
  CLAIM A GIFT
 **************************************************/
