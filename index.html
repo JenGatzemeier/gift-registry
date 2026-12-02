@@ -111,7 +111,9 @@ async function loadGifts(){
    
    console.log(data);
    
-    renderGifts(data.gifts);
+   console.log(
+    JSON.stringify(data, null, 2)
+    )
 
  }
   catch(error){
