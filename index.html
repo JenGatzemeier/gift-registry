@@ -91,7 +91,7 @@ const CLAIM_GIFTS_URL =
  LOAD GIFTS FROM MICROSOFT LIST
 **************************************************/
 
- async function loadGifts() {
+async function loadGifts() {
 
   try {
 
@@ -106,10 +106,12 @@ const CLAIM_GIFTS_URL =
       }
     );
 
-    const data = await response.json();
+    const data =
+      await response.json();
 
     console.log(data);
-renderGifts(data);
+
+    renderGifts(data);
 
   } catch (error) {
 
