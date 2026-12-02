@@ -93,8 +93,10 @@ const CLAIM_GIFTS_URL =
 
 async function loadGifts(){
 
+ try {
+  
     const response =
-      await fetch(GET_GIFTS_URL
+      await fetch(GET_GIFTS_URL,
                   {
                  method: "POST",
                   headers: {
@@ -111,7 +113,7 @@ async function loadGifts(){
    
     renderGifts(data.gifts);
 
-  
+ }
   catch(error){
 
     console.error(error);
