@@ -106,17 +106,10 @@ const CLAIM_GIFTS_URL =
       }
     );
 
-    const text = await response.text();
+    const data = await response.json();
 
-    console.log("RAW RESPONSE:");
-    console.log(text);
-
-   document.getElementById(
-  "gift-registry"
-).innerHTML =
-  "<pre>" + text + "</pre>";
-   
-    return;
+    console.log(data);
+renderGifts(data);
 
   } catch (error) {
 
@@ -137,12 +130,91 @@ const CLAIM_GIFTS_URL =
 
 function renderGifts(gifts){
 
+  let html = "";
+
+  gifts.forEach(gift => {
+
+    const isBought =
+      gift.status === "Bought";
+
+    html += `
+
+      <div class="gift-card">
+
+        <h3>${gift.title}</h3>
+
+        <p>${gift.description}</p>
+
+    `;
+
+    if(gift.image){
+
+      html += `
+        <img
+          src="${gift.image}"
+          alt="${gift.title}">
+      `;
+
+    }
+
+    if(gift.purchase){
+
+      html += `
+        <p>
+          <a
+            href="${gift.purchase}"
+            target="_blank">
+
+            View Gift
+
+          </a>
+        </p>
+      `;
+
+    }
+
+    html += `
+
+      <p class="${
+        isBought
+          ? 'bought'
+          : 'available'
+      }">
+
+        Status:
+        ${gift.status}
+
+      </p>
+
+    `;
+
+    if(!isBought){
+
+      html += `
+
+        <input
+          type="text"
+          id="buyer-${gift.id}"
+          placeholder="Enter your name">
+
+        <button
+          onclick="claimGift(${gift.id})">
+
+          I've Bought This Gift
+
+        </button>
+
+      `;
+
+    }
+
+    html += `</div>`;
+
+  });
+
   document.getElementById(
     "gift-registry"
-  ).innerHTML =
-    "<pre>" +
-    JSON.stringify(gifts, null, 2) +
-    "</pre>";
+  ).innerHTML = html;
 
 }
  
