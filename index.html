@@ -102,7 +102,7 @@ async function loadGifts(){
       await response.json();
    
    console.log("FLOW RESPONSE:", data);
-   alert(JSON.stringify(data));
+   alert(JSON.stringify(data, null, 2));
    
     renderGifts(data.gifts);
 
