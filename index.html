@@ -223,16 +223,17 @@ if(gift.purchase){
 
     /* Name field and button only when available */
 
-if(isBought){
+if(!isBought){
 
   html += `
 
     <input
       type="text"
-      value="Gift already claimed"
-      disabled>
+      id="buyer-${gift.id}"
+      placeholder="Your name">
 
-    <button disabled>
+    <button
+      onclick="claimGift(${gift.id})">
 
       I've Bought This Gift
 
