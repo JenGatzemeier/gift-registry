@@ -144,7 +144,8 @@ function renderGifts(gifts){
 );
    
     const isBought =
-      gift.status === "Bought";
+  gift.status &&
+  gift.status.toLowerCase() === "taken";
 
     html += `
       <div class="gift-card">
