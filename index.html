@@ -91,4 +91,259 @@ Uses:
 const GET_GIFTS_URL =
 "https://defaultbbcab52e9fbe43d6a2f39f66c43df2.68.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/23c384a7ad774867b2dadfde9194ea6c/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=8zNJ3pFXkepzqkyn1LLpQIo0rFYTBMT_0EBpTHu0YWQ";
 
-const CLAIM_GIFTS_
+const CLAIM_GIFTS_URL =
+"https://defaultbbcab52e9fbe43d6a2f39f66c43df2.68.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/29/workflows/08aa625401fa4541968362f8df9fac34/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=sq30PXQoJBOwbGK4PEueQsdKGYOWNHutYa-QmZsjAeI";
+
+/*************************************************
+ LOAD GIFTS
+**************************************************/
+
+async function loadGifts() {
+
+  try {
+
+    const response = await fetch(
+      GET_GIFTS_URL,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: "{}"
+      }
+    );
+
+    const data = await response.json();
+
+    renderGifts(data);
+
+  } catch (error) {
+
+    console.error(error);
+
+    document.getElementById(
+      "gift-registry"
+    ).innerHTML =
+      "<p>Unable to load gifts.</p>";
+
+  }
+
+}
+
+/*************************************************
+ DISPLAY GIFT CARDS
+**************************************************/
+
+function renderGifts(gifts){
+
+  let html = "";
+
+  gifts.forEach(gift => {
+
+    const isBought =
+      gift.status &&
+      gift.status.toLowerCase() === "taken";
+
+    html += `
+      <div class="gift-card">
+    `;
+
+    /* Image */
+
+    if(gift.image){
+
+      html += `
+        <img
+          src="${gift.image}"
+          alt="${gift.title}">
+      `;
+
+    }
+
+    /* Title */
+
+    html += `
+      <h3>${gift.title}</h3>
+    `;
+
+    /* Description */
+
+    html += `
+      <p>${gift.description || ""}</p>
+    `;
+
+    /* Price */
+
+    html += `
+      <p>
+        <strong>Price:</strong>
+        ${
+          gift.price
+            ? new Intl.NumberFormat(
+                'en-GB',
+                {
+                  style: 'currency',
+                  currency: 'GBP'
+                }
+              ).format(gift.price)
+            : ''
+        }
+      </p>
+    `;
+
+    /* Purchase Link */
+
+    if(gift.purchase){
+
+      html += `
+        <p>
+          <a
+            href="${gift.purchase}"
+            target="_blank">
+
+            Buy Gift
+
+          </a>
+        </p>
+      `;
+
+    }
+
+    /* Status */
+
+    html += `
+      <p class="${isBought ? 'bought' : 'available'}">
+        <strong>Status:</strong>
+        ${gift.status}
+      </p>
+    `;
+
+    /* Available Gift */
+
+    if(!isBought){
+
+      html += `
+        <input
+          type="text"
+          id="buyer-${gift.id}"
+          placeholder="Your name">
+
+        <button
+          onclick="claimGift(${gift.id})">
+
+          I've Bought This Gift
+
+        </button>
+      `;
+
+    }
+
+    /* Taken Gift */
+
+    else{
+
+      html += `
+        <input
+          type="text"
+          value="Gift already claimed"
+          disabled>
+
+        <button disabled>
+
+          I've Bought This Gift
+
+        </button>
+      `;
+
+    }
+
+    html += `
+      </div>
+    `;
+
+  });
+
+  document.getElementById(
+    "gift-registry"
+  ).innerHTML = html;
+
+}
+
+/*************************************************
+ CLAIM A GIFT
+**************************************************/
+
+async function claimGift(giftId){
+
+  const buyerInput =
+    document.getElementById(
+      `buyer-${giftId}`
+    );
+
+  const buyerName =
+    buyerInput.value.trim();
+
+  if(!buyerName){
+
+    alert(
+      "Please enter your name."
+    );
+
+    return;
+
+  }
+
+  try{
+
+    const response =
+      await fetch(
+        CLAIM_GIFTS_URL,
+        {
+          method:"POST",
+          headers:{
+            "Content-Type":
+            "application/json"
+          },
+          body:JSON.stringify({
+            giftId: giftId,
+            buyerName: buyerName
+          })
+        }
+      );
+
+    const result =
+      await response.json();
+
+    if(result.success){
+
+      await loadGifts();
+
+    }
+    else{
+
+      alert(
+        "Sorry, this gift has already been claimed."
+      );
+
+    }
+
+  }
+  catch(error){
+
+    console.error(error);
+
+    alert(
+      "An error occurred."
+    );
+
+  }
+
+}
+
+/*************************************************
+ INITIAL PAGE LOAD
+**************************************************/
+
+loadGifts();
+
+</script>
