@@ -237,25 +237,18 @@ function renderGifts(gifts){
       `;
 
     }
+     
+/* Taken Gift */
 
-    /* Taken Gift */
+else{
 
-    else{
+  html += `
+    <p class="bought">
+      This gift has already been claimed.
+    </p>
+  `;
 
-      html += `
-        <input
-          type="text"
-          value="Gift already claimed"
-          disabled>
-
-        <button disabled>
-
-          I've Bought This Gift
-
-        </button>
-      `;
-
-    }
+}
 
     html += `
       </div>
