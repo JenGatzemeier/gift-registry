@@ -279,8 +279,12 @@ async function claimGift(giftId){
       `buyer-${giftId}`
     );
 
+ console.log("buyerInput:", buyerInput);
+
   const buyerName =
     buyerInput.value.trim();
+
+  console.log("buyerName:", buyerName);
 
   if(!buyerName){
 
@@ -291,6 +295,8 @@ async function claimGift(giftId){
     return;
 
   }
+
+ console.log("Sending to flow");
 
   try{
 
@@ -315,6 +321,8 @@ async function claimGift(giftId){
 
     const result =
       await response.json();
+
+   console.log("Flow result:", result);
 
     if(result.success){
 
