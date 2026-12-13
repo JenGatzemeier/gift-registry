@@ -10,12 +10,12 @@ Anthony and Jen's Gift Registry
 
 <p>Thank you for celebrating with us. To chose a gift, follow the link "Buy Gift" to purchase the gift. 
  Then indicate that you bought it by entering your name and click "I've bought this gift".
- <br>
+ <br><br>
  If you want to contribute to our honeymoon, please bring cash to the wedding or ask us for our bank details.
-<br>
+<br><br>
  Thank you and we look forward celebrating with you.
 </p>
-
+<br>
 <div id="gift-registry">
 
   <p>Loading gifts...</p>
@@ -24,6 +24,12 @@ Anthony and Jen's Gift Registry
 
 <style>
 
+/* addingpadding */
+body{
+ padding: 50px;
+  font-family: helvetica; !Georgia, serif;
+}
+ 
  /*Title style*/
 
  #registry-title{
@@ -31,7 +37,7 @@ text-align:center;
 font-size:3rem;
 margin-bottom:30px;
 color:#5e4b56;
-font-family:Georgia, serif;
+font-family: Georgia, serif;
 }
  
 /* Overall page styling */
@@ -62,6 +68,11 @@ font-family:Georgia, serif;
   border-radius:6px;
 }
 
+/* fancy header color ;-) */
+h3{
+  color:#068;
+}
+
 /* Status colours */
 
 .available{
@@ -88,8 +99,11 @@ font-family:Georgia, serif;
 .gift-card button{
   margin-top:10px;
   padding:10px;
+  border-radius: 5px;
   width:100%;
   cursor:pointer;
+  background-color: #068;
+  color: white;
 }
 
 /* Disabled controls */
